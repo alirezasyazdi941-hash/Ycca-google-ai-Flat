@@ -215,7 +215,7 @@ export function solve(text) {
     const used = core(extra);
     const { g } = run(extra, new Set(used));
     const trace = [];
-    propagate(g, new Map(), trace);
+    propagate(g.filter((c) => c.src !== -2), new Map(), trace); // forward from premises only
     const steps = trace.filter((t) => t.src >= 0 && !t.lit.args.join().includes('?'))
       .map((t) => `${show(t.lit)}  ← «${premises[t.src]}»`);
     return { answer, logic, steps, used: used.map((i) => premises[i]) };

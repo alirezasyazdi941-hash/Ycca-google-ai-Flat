@@ -39,7 +39,7 @@ $('go').onclick = () => {
   add('p', 'برداشت موتور از جمله‌ها (درستی آن را بررسی کنید):');
   r.logic.forEach((x) => { add('bdi', x.sentence); add('pre', x.logic); });
   if (r.used.length) { add('p', 'مقدمه‌های لازم برای این نتیجه:'); r.used.forEach((s) => add('bdi', '• ' + s)); }
-  if (r.steps.length) { add('p', 'گام‌ها (با فرض نقیض سؤال):'); add('pre', r.steps.join('\n')); }
+  if (r.steps.length) { add('p', 'گام‌های استنتاج از مقدمه‌ها:'); add('pre', r.steps.join('\n')); }
 };
 const PROMPT = `متن زیر را به جمله‌های ساده بازنویسی کن. فقط از این قالب‌ها استفاده کن:
 «X Y است.» / «X Y نیست.» / «هر X یک Y است.» / «هیچ X یک Y نیست.» / «بعضی X ها Y هستند.» /
